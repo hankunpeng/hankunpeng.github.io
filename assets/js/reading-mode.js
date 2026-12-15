@@ -39,10 +39,11 @@
       body.setAttribute('data-panel', 'closed');
     }
 
-    // Home: the left rail is sized by its own content, so publish that content width as
-    // --sidebar-w. The shared layout uses it to offset the middle card and to place the
+    // Non-post layouts (Home, Categories, Tags, Archives, About, and category/tag lists):
+    // the left rail is sized by its own content, so publish that content width as
+    // --sidebar-w. The shared layout uses it to offset the middle column and to place the
     // right card, which CSS cannot read from a fixed-positioned element on its own.
-    var isHome = body.classList.contains('layout-home') || body.getAttribute('data-layout') === 'home';
+    var usesContentRail = !isPost;
     var RAIL_SEEDS = '.site-title, #avatar, .nav-item, .sidebar-copyright, .sidebar-license, .sidebar-powered';
     var RAIL_ROW = '.sidebar-bottom';
     var RAIL_ROW_WRAP = '.sidebar-bottom-info';
@@ -73,7 +74,7 @@
     }
 
     function syncRailWidth() {
-      if (!sidebar || !isHome) return;
+      if (!sidebar || !usesContentRail) return;
       var cs = window.getComputedStyle(sidebar);
       var frame = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) +
                   parseFloat(cs.borderLeftWidth) + parseFloat(cs.borderRightWidth);
@@ -111,7 +112,7 @@
       });
     }
 
-    if (isHome) {
+    if (usesContentRail) {
       syncRailWidth();
       window.addEventListener('resize', requestRailWidth);
       window.addEventListener('load', syncRailWidth);

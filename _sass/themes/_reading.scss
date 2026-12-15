@@ -406,43 +406,41 @@ main article,
   }
 
   /* ======================================================== */
-  /* Home 专属栏式：中栏自身没有左右边距，间距全部由两侧卡片   */
-  /* 与中栏内每篇文章卡片的外边距相加而成。                     */
-  /* 1rem | 左栏 | 1rem | 文章卡片 | 1rem | 右栏 | 1rem        */
-  /* --mid-x / --mid-end 就是文章卡片的左右边缘（卡片左右无   */
-  /* 边距，中栏宽度即卡片宽度）。卡片上下各 0.5rem。左右两栏   */
-  /* 等宽（均为 --rail-w，由左栏内容宽度 --sidebar-w 决定），  */
-  /* 剩余宽度全部分配给中栏。收起左栏中栏向左扩展，收起右栏向  */
-  /* 右扩展，另一侧保持不动。                                  */
+  /* 非文章页统一栏式（首页、分类、标签、归档、关于及子列表）：  */
+  /* 1rem | 左栏 | 1rem | 中栏 | 1rem | 右栏 | 1rem            */
+  /* --mid-x / --mid-end 为中栏左右边缘。左右两栏等宽（均为     */
+  /* --rail-w，由左栏内容宽度 --sidebar-w 决定），剩余宽度全部分 */
+  /* 配给中栏。收起左栏中栏向左扩展，收起右栏向右扩展，另一侧不 */
+  /* 动。文章页（layout-post）保留原有阅读与目录栏式。          */
   /* ======================================================== */
-  body.layout-home {
+  body:not(.layout-post) {
     --rail-w: min(var(--rail-cap), max(var(--rail-min), var(--sidebar-w)));
   }
 
   /* Viewport inset, the rail, then the rail's own 1rem outer margin. */
-  body.layout-home[data-sidebar="open"] {
+  body:not(.layout-post)[data-sidebar="open"] {
     --mid-x: calc(var(--sidebar-card-inset) + var(--rail-w) + var(--rail-gap));
   }
 
-  body.layout-home[data-sidebar="closed"] {
+  body:not(.layout-post)[data-sidebar="closed"] {
     --mid-x: var(--rail-gap);
   }
 
   /* The right rail shares --rail-w with the left rail, so the middle column takes the
      remaining width; collapsing the left card widens the middle column to the left while
-     the right rail stays put, and collapsing the right card lets the cards run to 1rem
+     the right rail stays put, and collapsing the right card lets the middle run to 1rem
      from the viewport edge. */
-  body.layout-home[data-panel="open"] {
+  body:not(.layout-post)[data-panel="open"] {
     --mid-end: calc(100vw - var(--sidebar-card-inset) - var(--rail-w) - var(--rail-gap));
   }
 
-  body.layout-home[data-panel="closed"] {
+  body:not(.layout-post)[data-panel="closed"] {
     --mid-end: calc(100vw - var(--rail-gap));
   }
 
   /* The left rail is a floating card with one 1rem inset and one 1rem inner gap, so its
      own blocks carry no extra side padding and the long tagline wraps inside the card. */
-  body.layout-home #sidebar {
+  body:not(.layout-post) #sidebar {
     box-sizing: border-box !important;
     width: var(--rail-w) !important;
     padding: 1rem !important;
@@ -450,11 +448,11 @@ main article,
     overflow-x: hidden !important;
   }
 
-  body.layout-home #sidebar .profile-wrapper,
-  body.layout-home #sidebar nav,
-  body.layout-home #sidebar ul li.nav-item,
-  body.layout-home #sidebar .sidebar-bottom,
-  body.layout-home #sidebar .sidebar-bottom-info {
+  body:not(.layout-post) #sidebar .profile-wrapper,
+  body:not(.layout-post) #sidebar nav,
+  body:not(.layout-post) #sidebar ul li.nav-item,
+  body:not(.layout-post) #sidebar .sidebar-bottom,
+  body:not(.layout-post) #sidebar .sidebar-bottom-info {
     padding-left: 0 !important;
     padding-right: 0 !important;
   }
@@ -462,23 +460,23 @@ main article,
   /* The avatar sits in an even pocket of whitespace: the gap above it and on both sides
      equals (rail − avatar) / 2, and the site title starts the same distance below it.
      The title and the tagline are centred. */
-  body.layout-home #sidebar .profile-wrapper {
+  body:not(.layout-post) #sidebar .profile-wrapper {
     /* The 1px card border sits between the rail edge and the padding. */
     margin-top: calc((var(--rail-w) - 7rem) / 2 - var(--rail-gap) - 1px) !important;
   }
 
-  body.layout-home #sidebar #avatar {
+  body:not(.layout-post) #sidebar #avatar {
     margin-left: auto !important;
     margin-right: auto !important;
   }
 
-  body.layout-home #sidebar .site-title {
+  body:not(.layout-post) #sidebar .site-title {
     margin-top: calc((var(--rail-w) - 7rem) / 2) !important;
     margin-left: auto !important;
     margin-right: auto !important;
   }
 
-  body.layout-home #sidebar .site-subtitle {
+  body:not(.layout-post) #sidebar .site-subtitle {
     text-align: center;
   }
 
@@ -494,16 +492,16 @@ main article,
     margin: calc(var(--rail-gap) / 2) 0 !important;
   }
 
-  body.layout-home[data-layout="home"] #main-wrapper > .container {
+  body:not(.layout-post)[data-layout] #main-wrapper > .container {
     padding-left: var(--mid-x) !important;
     padding-right: 0 !important;
   }
 
-  body.layout-home[data-layout="home"][data-sidebar][data-panel] #main-wrapper {
+  body:not(.layout-post)[data-sidebar][data-panel] #main-wrapper {
     margin-left: 0 !important;
   }
 
-  body.layout-home[data-layout="home"][data-sidebar][data-panel] main.col-12 {
+  body:not(.layout-post)[data-sidebar][data-panel] main.col-12 {
     flex: 0 0 calc(var(--mid-end) - var(--mid-x)) !important;
     width: calc(var(--mid-end) - var(--mid-x)) !important;
     max-width: none !important;
@@ -512,10 +510,10 @@ main article,
   }
 
   /* The topbar keeps 1rem above and below its controls and has no side margin, so its
-     search box ends exactly on the post cards' right edge. The upper 1rem is padding
+     search box ends exactly on the middle column's right edge. The upper 1rem is padding
      inside the strip rather than a margin, which lets the frosted backdrop reach the
      viewport top the way it does on article pages, with the controls still 1rem down. */
-  body.layout-home[data-layout="home"][data-sidebar][data-panel] #topbar-wrapper {
+  body:not(.layout-post)[data-sidebar][data-panel] #topbar-wrapper {
     flex: 0 0 auto !important;
     width: calc(var(--mid-end) - var(--mid-x)) !important;
     max-width: none !important;
@@ -525,11 +523,11 @@ main article,
     top: 0 !important;
   }
 
-  body.layout-home[data-layout="home"][data-sidebar][data-panel] #topbar {
+  body:not(.layout-post)[data-sidebar][data-panel] #topbar {
     padding: 0 !important;
   }
 
-  body.layout-home[data-layout="home"][data-sidebar][data-panel] #tail-wrapper {
+  body:not(.layout-post)[data-sidebar][data-panel] #tail-wrapper {
     flex: 0 0 calc(var(--mid-end) - var(--mid-x)) !important;
     width: calc(var(--mid-end) - var(--mid-x)) !important;
     max-width: none !important;
@@ -538,9 +536,9 @@ main article,
   }
 
   /* The right card matches the left rail's width (--rail-w), keeps its own 1rem on the
-     side facing the post cards and the 1rem inset from the viewport edge, and pads itself
-     1rem on every side instead of the shared 2rem/1.5rem/1rem padding. */
-  body.layout-home[data-layout="home"][data-sidebar][data-panel="open"] #panel-wrapper {
+     side facing the middle column and the 1rem inset from the viewport edge, and pads
+     itself 1rem on every side instead of the shared 2rem/1.5rem/1rem padding. */
+  body:not(.layout-post)[data-sidebar][data-panel="open"] #panel-wrapper {
     left: calc(var(--mid-end) + var(--rail-gap)) !important;
     right: var(--sidebar-card-inset) !important;
     width: var(--rail-w) !important;
